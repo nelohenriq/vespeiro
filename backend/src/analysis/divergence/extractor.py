@@ -241,7 +241,7 @@ def extract_article(
     # ── spaCy-based NER ──
     nlp = _get_nlp(language)
     spacy_entities: list[Fact] = []
-    if nlp and full_text.strip():
+    if nlp and full_text.strip() and content_text.strip():
         doc = nlp(full_text[:50000])  # limit to avoid OOM
         for ent in doc.ents:
             cat = _classify_spacy_entity(ent.label_)

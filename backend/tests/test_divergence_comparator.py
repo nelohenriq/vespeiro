@@ -120,8 +120,8 @@ def test_integration_lusa_to_publico():
     from pathlib import Path
     fixtures_dir = Path(__file__).parent / "fixtures"
 
-    lusa_text = (fixtures_dir / "lusa_artigo.txt").read_text()
-    publico_text = (fixtures_dir / "publico_versao.txt").read_text()
+    lusa_text = (fixtures_dir / "lusa_artigo.txt").read_text(encoding="utf-8")
+    publico_text = (fixtures_dir / "publico_versao.txt").read_text(encoding="utf-8")
 
     original = extract_article(
         "lusa", "Governo anuncia 2.3M€ para a saúde", lusa_text, "pt",
