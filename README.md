@@ -57,6 +57,8 @@ Vespeiro is a public **information asymmetry radar** that makes visible what is 
 
 ## ✨ Features
 
+> ⚠️ **Analysis metrics are withdrawn from the public dashboard and `stats.json`** until they are checked against hand-labelled articles. Control checks showed they did not reliably measure what they claimed. The switch is `METRICS_VALIDATED` in `backend/src/stats/generator.py`.
+
 ### Phase 1 — Lusa Dependency
 - **Lusa Dependency Score** per outlet — what % of articles trace back to Lusa?
 - **Topic Monopoly Analysis** — topics where Lusa has >80% market share

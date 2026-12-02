@@ -101,10 +101,10 @@ class Timelines(BaseModel):
 
 
 class SystemMetrics(BaseModel):
-    """System health metrics."""
-    uptime_pct: float = 0.0
-    sources_healthy: int = 0
-    sources_failing: int = 0
+    """System health metrics. ``None`` means not measured."""
+    uptime_pct: float | None = None
+    sources_healthy: int | None = None
+    sources_failing: int | None = None
     last_scrape: datetime | None = None
     last_error: str | None = None
 
@@ -190,6 +190,7 @@ class StatsPayload(BaseModel):
     """Top-level stats.json payload — the single source of truth for the dashboard."""
     generated_at: datetime
     version: str = "1.0"
+    notice: str = ""
     sources: SourceMetrics = SourceMetrics()
     lusa_dependency: LusaDependencyMetrics = LusaDependencyMetrics()
     divergence: DivergenceMetrics = DivergenceMetrics()

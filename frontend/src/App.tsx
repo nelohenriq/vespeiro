@@ -4,21 +4,14 @@ import Header from "./components/Header";
 import HeroMetrics from "./components/HeroMetrics";
 import SourceMetricsCard from "./components/SourceMetrics";
 import TimelineCharts from "./components/TimelineCharts";
-import DivergenceCard from "./components/DivergenceCard";
-import DependencyCard from "./components/DependencyCard";
-import SilenceCard from "./components/SilenceCard";
-import SystemHealth from "./components/SystemHealth";
-import InfluenceMap from "./components/InfluenceMap";
+import WithdrawnNotice from "./components/WithdrawnNotice";
 import TransparencyMethodology from "./components/TransparencyMethodology";
 
-type Tab = "overview" | "sources" | "narrative" | "influence" | "system" | "transparency";
+type Tab = "overview" | "sources" | "transparency";
 
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: "overview", label: "Overview", icon: "📊" },
   { id: "sources", label: "Sources", icon: "📡" },
-  { id: "narrative", label: "Narrative", icon: "🔄" },
-  { id: "influence", label: "Influence", icon: "🕸️" },
-  { id: "system", label: "System", icon: "⚙️" },
   { id: "transparency", label: "Methodology", icon: "📖" },
 ];
 
@@ -74,41 +67,14 @@ export default function App() {
       <main className="dashboard-main">
         {activeTab === "overview" && (
           <div className="tab-content fade-in">
+            <WithdrawnNotice />
             <TimelineCharts timelines={stats.timelines} />
-            <div className="quick-grid">
-              <DivergenceCard stats={stats} />
-              <DependencyCard stats={stats} />
-              <SilenceCard stats={stats} />
-              <SystemHealth stats={stats} />
-            </div>
           </div>
         )}
 
         {activeTab === "sources" && (
           <div className="tab-content fade-in">
             <SourceMetricsCard stats={stats} />
-          </div>
-        )}
-
-        {activeTab === "narrative" && (
-          <div className="tab-content fade-in">
-            <div className="narrative-grid">
-              <DivergenceCard stats={stats} />
-              <DependencyCard stats={stats} />
-              <SilenceCard stats={stats} />
-            </div>
-          </div>
-        )}
-
-        {activeTab === "influence" && (
-          <div className="tab-content fade-in">
-            <InfluenceMap stats={stats} />
-          </div>
-        )}
-
-        {activeTab === "system" && (
-          <div className="tab-content fade-in">
-            <SystemHealth stats={stats} />
           </div>
         )}
 

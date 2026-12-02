@@ -54,10 +54,10 @@
 
   <!-- Description -->
   <text x="280" y="400" font-family="Inter, Arial, sans-serif" font-size="18" fill="#556080" letter-spacing="0.5">
-    Cross-source story matching · Narrative divergence
+    Article collection from Portuguese and international news
   </text>
   <text x="280" y="428" font-family="Inter, Arial, sans-serif" font-size="18" fill="#556080" letter-spacing="0.5">
-    Lusa dependency · Silence detection · Daily alerts
+    Analysis metrics withdrawn until validated
   </text>
 
   <!-- Accent bottom bar -->

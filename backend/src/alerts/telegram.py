@@ -263,8 +263,9 @@ class TelegramBot:
         # ── System Health ──────────────────────────────────────────────────
         sys_m = stats.system
         lines.append("⚙️ <b>Estado do Sistema</b>")
-        health_icon = "🟢" if sys_m.sources_failing == 0 else "🟡" if sys_m.sources_failing < 3 else "🔴"
-        lines.append(f"{health_icon} {sys_m.sources_healthy}/{s.total} fontes saudáveis")
+        if sys_m.sources_failing is not None:
+            health_icon = "🟢" if sys_m.sources_failing == 0 else "🟡" if sys_m.sources_failing < 3 else "🔴"
+            lines.append(f"{health_icon} {sys_m.sources_healthy}/{s.total} fontes saudáveis")
         if sys_m.sources_failing:
             lines.append(f"   ⚠️ {sys_m.sources_failing} com falhas")
         if sys_m.last_scrape:

@@ -42,6 +42,10 @@ from src.stats.models import (
 
 logger = logging.getLogger(__name__)
 
+# Control checks in December 2026 showed these metrics do not measure what they claim.
+# Set to True only after each one is checked against hand-labelled articles.
+METRICS_VALIDATED = False
+
 
 class StatsGenerator:
     """Aggregates all platform metrics into a single :class:`StatsPayload`.
@@ -79,6 +83,21 @@ class StatsGenerator:
         operations (LusaDependency, Silence, Gap) benefit from cache hits
         instead of re-encoding the same texts independently.
         """
+        if not METRICS_VALIDATED:
+            timelines = await self._timelines([], [])
+            timelines.divergence_avg_7d = []
+            return StatsPayload(
+                generated_at=datetime.now(timezone.utc),
+                notice=(
+                    "Analysis metrics are withdrawn until validated. "
+                    "Zero or empty analysis fields mean not published, not a result."
+                ),
+                sources=await self._source_metrics(),
+                timelines=timelines,
+                # Health is only the is_active flag, not measured uptime.
+                system=SystemMetrics(last_scrape=(await self._system_health()).last_scrape),
+            )
+
         # ── Pre-warm embedding cache ────────────────────────────────────────
         # Skip warm-up in fast mode — no point loading the ML model if we're
         # going to skip all the analyzers that use embeddings anyway.

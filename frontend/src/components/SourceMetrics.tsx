@@ -40,20 +40,12 @@ export default function SourceMetricsCard({ stats }: SourceMetricsProps) {
 
       <div className="metrics-summary">
         <div className="summary-stat">
-          <span className="stat-value">{sources.active}</span>
-          <span className="stat-label">Active Sources</span>
-        </div>
-        <div className="summary-stat">
           <span className="stat-value">{sources.total}</span>
           <span className="stat-label">Total Sources</span>
         </div>
         <div className="summary-stat">
           <span className="stat-value">{formatNumber(sources.articles_total)}</span>
           <span className="stat-label">Total Articles</span>
-        </div>
-        <div className="summary-stat">
-          <span className="stat-value">{formatNumber(sources.articles_today)}</span>
-          <span className="stat-label">Today</span>
         </div>
       </div>
 
@@ -86,11 +78,6 @@ export default function SourceMetricsCard({ stats }: SourceMetricsProps) {
                         background: CATEGORY_COLORS[catId] || "#8892b0",
                       }}
                     />
-                  </div>
-                  <div className="category-today">
-                    {cat.articles_today > 0 && (
-                      <span className="today-badge">+{cat.articles_today} today</span>
-                    )}
                   </div>
                 </div>
               );

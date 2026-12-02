@@ -1,5 +1,6 @@
 import type { StatsPayload } from "../types";
 import { formatDate, formatNumber } from "../api";
+import WithdrawnNotice from "./WithdrawnNotice";
 
 interface Props {
   stats: StatsPayload;
@@ -12,7 +13,7 @@ export default function TransparencyMethodology({ stats }: Props) {
       <section className="transparency-hero">
         <h1>📖 Transparency &amp; Methodology</h1>
         <p className="transparency-subtitle">
-          How Vespeiro works — and why you can trust the data.
+          What Vespeiro collects, and what it does not yet measure.
         </p>
       </section>
 
@@ -26,215 +27,28 @@ export default function TransparencyMethodology({ stats }: Props) {
         </div>
         <div className="transparency-stat-card">
           <span className="transparency-stat-value">
-            {stats.sources.active}/{stats.sources.total}
+            {stats.sources.total}
           </span>
-          <span className="transparency-stat-label">Active sources</span>
-        </div>
-        <div className="transparency-stat-card">
-          <span className="transparency-stat-value">
-            {formatNumber(Object.keys(stats.divergence.per_outlet).length)}
-          </span>
-          <span className="transparency-stat-label">Outlets analyzed</span>
-        </div>
-        <div className="transparency-stat-card">
-          <span className="transparency-stat-value">
-            {(stats.lusa_dependency.global_pct ?? 0).toFixed(1)}%
-          </span>
-          <span className="transparency-stat-label">Lusa dependency</span>
+          <span className="transparency-stat-label">Sources tracked</span>
         </div>
       </section>
 
-      {/* Philosophy */}
-      <section className="transparency-section">
-        <h2>🎯 Our Philosophy</h2>
-        <div className="transparency-grid">
-          <div className="transparency-card">
-            <h3>We don't claim truth</h3>
-            <p>
-              Vespeiro does not fact-check or decide what is "true." We
-              measure <strong>divergence</strong> — the gap between what
-              different sources report about the same event.
-            </p>
-          </div>
-          <div className="transparency-card">
-            <h3>We don't rely on any single source</h3>
-            <p>
-              Every finding is triangulated across 20+ sources in 5+
-              languages. We compare, not judge.
-            </p>
-          </div>
-          <div className="transparency-card">
-            <h3>We don't hide methodology</h3>
-            <p>
-              All code is open source. All algorithms are documented. All data
-              is available. Anyone can verify, critique, and replicate our
-              findings.
-            </p>
-          </div>
-          <div className="transparency-card">
-            <h3>We measure patterns, not intentions</h3>
-            <p>
-              We quantify what is measurable — coverage volume, sentiment,
-              source attribution, publication timing. We don't speculate about
-              why.
-            </p>
-          </div>
-        </div>
-      </section>
+      <WithdrawnNotice />
 
       {/* Methodology */}
       <section className="transparency-section">
         <h2>🔬 Methodology</h2>
 
         <div className="methodology-item">
-          <h3>1. Data Collection</h3>
+          <h3>Data Collection</h3>
           <p>
-            Every 15–60 minutes, GitHub Actions workflows fetch articles from
-            RSS feeds and public websites. All scrapers respect{' '}
-            <code>robots.txt</code> and use rate limiting. We collect metadata
-            (title, URL, date, summary) and extracted text. Embeddings are
-            generated locally using{' '}
-            <code>multilingual-e5-large</code> for cross-lingual semantic
-            comparison.
+            Articles come from RSS feeds and public websites. We collect
+            metadata (title, URL, date, summary) and, where available,
+            extracted text. Automatic collection is currently paused; the last
+            collection date is shown at the top of the page.
           </p>
         </div>
 
-        <div className="methodology-item">
-          <h3>2. Story Matching</h3>
-          <p>
-            Articles are grouped into "story clusters" using cosine similarity
-            on their embeddings, followed by DBSCAN clustering. Because
-            embeddings are multilingual, the same event covered in Portuguese
-            by Lusa and in English by Reuters will cluster together.
-          </p>
-          <div className="threshold-table">
-            <h4>Similarity Thresholds</h4>
-            <table>
-              <thead>
-                <tr>
-                  <th>Threshold</th>
-                  <th>Label</th>
-                  <th>Meaning</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>&gt; 0.85</td>
-                  <td>Exact match</td>
-                  <td>Near-identical content (republished)</td>
-                </tr>
-                <tr>
-                  <td>0.70 – 0.85</td>
-                  <td>Paraphrase</td>
-                  <td>Same story, different wording</td>
-                </tr>
-                <tr>
-                  <td>0.55 – 0.70</td>
-                  <td>Partial</td>
-                  <td>Referenced or quoted</td>
-                </tr>
-                <tr>
-                  <td>&lt; 0.55</td>
-                  <td>Unrelated</td>
-                  <td>Different topics</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p className="methodology-note">
-            ⚠️ These thresholds were calibrated against a test set of ~100
-            manually verified article pairs. They are periodically reviewed
-            and adjusted based on community feedback.
-          </p>
-        </div>
-
-        <div className="methodology-item">
-          <h3>3. Lusa Dependency Analysis</h3>
-          <p>
-            For each non-Lusa Portuguese article published within ±3 days of a
-            Lusa article, we compute the cosine similarity between their
-            embeddings. The <strong>Lusa Dependency Score</strong> per outlet
-            is the percentage of that outlet's articles that match a Lusa
-            article above the paraphrase threshold (0.70).
-          </p>
-          <p>
-            We also detect <strong>Topic Monopoly</strong>: topics where &gt;80%
-            of all Portuguese coverage originates from a single Lusa article
-            — indicating a gatekeeping bottleneck.
-          </p>
-        </div>
-
-        <div className="methodology-item">
-          <h3>4. Silence Detection</h3>
-          <p>
-            For each story cluster, we compute:
-          </p>
-          <ul>
-            <li>
-              <strong>International Coverage Score:</strong> percentage of
-              international sources covering the story
-            </li>
-            <li>
-              <strong>Portuguese Coverage Score:</strong> percentage of
-              Portuguese sources covering it
-            </li>
-          </ul>
-          <p>
-            A <strong>"Black Hole" (silence)</strong> is flagged when
-            international coverage exceeds 50% but Portuguese coverage is 0%.
-            Stories are ranked by importance (derived from source prominence
-            and volume).
-          </p>
-        </div>
-
-        <div className="methodology-item">
-          <h3>5. Narrative Divergence</h3>
-          <p>
-            For matched article pairs (Lusa → outlet, or international →
-            Portuguese), we compute multi-dimensional divergence:
-          </p>
-          <ul>
-            <li>
-              <strong>Headline divergence:</strong> cosine similarity of title
-              embeddings
-            </li>
-            <li>
-              <strong>Quote fidelity:</strong> how quotes are preserved or
-              altered
-            </li>
-            <li>
-              <strong>Sentiment shift:</strong> sentiment score difference
-              between source and outlet versions
-            </li>
-          </ul>
-          <p>
-            The composite <strong>Divergence Score</strong> (0–1) reflects how
-            much an outlet's coverage differs from the source. Higher scores
-            may indicate editorial reframing.
-          </p>
-        </div>
-
-        <div className="methodology-item">
-          <h3>6. Personnel Network</h3>
-          <p>
-            Appointments to media and communication roles are extracted from
-            Diário da República (DRE) PDFs using regex patterns. The{' '}
-            <strong>Personnel Graph</strong> connects individuals across their
-            career transitions, highlighting "revolving door" patterns between
-            government, regulatory bodies, and state-owned media.
-          </p>
-        </div>
-
-        <div className="methodology-item">
-          <h3>7. Advertising-Editorial Correlation</h3>
-          <p>
-            Using ERC institutional advertising reports, we compute the
-            Pearson correlation coefficient between state advertising spend
-            per outlet and that outlet's sentiment toward the government. A
-            significant positive correlation (&gt;0.5) may indicate financial
-            influence on editorial stance.
-          </p>
-        </div>
       </section>
 
       {/* Known Limitations */}
@@ -250,43 +64,11 @@ export default function TransparencyMethodology({ stats }: Props) {
             </p>
           </div>
           <div className="limitation-card">
-            <h3>Threshold sensitivity</h3>
-            <p>
-              Story matching thresholds (0.55–0.85) were calibrated once.
-              Changes in source writing style or new topics may affect
-              accuracy. Regular recalibration is planned.
-            </p>
-          </div>
-          <div className="limitation-card">
             <h3>Language coverage</h3>
             <p>
               International sources are primarily in English, Spanish, and
               French. Key media in German, Chinese, Arabic, and Russian are not
               yet monitored — creating a Western-centric bias.
-            </p>
-          </div>
-          <div className="limitation-card">
-            <h3>Sentiment model bias</h3>
-            <p>
-              <code>pysentimiento</code> is trained on general-domain text.
-              News articles with formal, neutral language may produce
-              near-zero sentiment scores, reducing the signal for asymmetry
-              detection.
-            </p>
-          </div>
-          <div className="limitation-card">
-            <h3>DRE extraction</h3>
-            <p>
-              Personnel appointments are extracted via regex from PDF text.
-              OCR errors, inconsistent formatting, and non-standard naming
-              may cause false negatives.
-            </p>
-          </div>
-          <div className="limitation-card">
-            <h3>No real-time data</h3>
-            <p>
-              Data is collected on a 15–60 minute schedule and analyzed daily.
-              Breaking news events may not appear for up to 1 hour.
             </p>
           </div>
         </div>
@@ -296,7 +78,7 @@ export default function TransparencyMethodology({ stats }: Props) {
       <section className="transparency-section">
         <h2>📡 Data Sources</h2>
         <p>
-          Vespeiro currently monitors {stats.sources.total} sources across
+          Vespeiro tracks {stats.sources.total} sources across
           multiple categories:
         </p>
         <div className="sources-table-wrapper">
@@ -393,8 +175,7 @@ export default function TransparencyMethodology({ stats }: Props) {
           <div className="transparency-card cta-card">
             <h3>📊 Raw Data</h3>
             <p>
-              Pre-computed metrics are available as a static JSON file,
-              regenerated daily. Use it for your own analysis or research.
+              Article and source counts are available as a static JSON file.
             </p>
             <a
               href={`${import.meta.env.BASE_URL}stats.json`}

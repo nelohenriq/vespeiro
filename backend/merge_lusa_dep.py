@@ -20,6 +20,12 @@ STATS_PATH = Path(__file__).parent.parent / "frontend" / "public" / "stats.json"
 
 
 def main() -> int:
+    from src.stats.generator import METRICS_VALIDATED
+
+    if not METRICS_VALIDATED:
+        print("❌ Lusa dependency is withdrawn until validated (METRICS_VALIDATED in src/stats/generator.py)")
+        return 1
+
     if not RESULT_PATH.exists():
         print(f"❌ Result file not found: {RESULT_PATH}")
         print("   Run run_lusa_dep_background.py first (takes 10+ min)")

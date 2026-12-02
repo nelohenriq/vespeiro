@@ -69,9 +69,9 @@ export interface Timelines {
 }
 
 export interface SystemMetrics {
-  uptime_pct: number;
-  sources_healthy: number;
-  sources_failing: number;
+  uptime_pct: number | null;
+  sources_healthy: number | null;
+  sources_failing: number | null;
   last_scrape: string | null;
   last_error: string | null;
 }
@@ -79,6 +79,7 @@ export interface SystemMetrics {
 export interface StatsPayload {
   generated_at: string;
   version: string;
+  notice: string;
   sources: SourceMetrics;
   lusa_dependency: LusaDependencyMetrics;
   divergence: DivergenceMetrics;
