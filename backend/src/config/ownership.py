@@ -14,26 +14,40 @@ class MediaType(str, Enum):
     MAGAZINE = "magazine"
 
 
+class MediaCompany(BaseModel):
+    id: str
+    name: str
+    nif: str | None
+    group: str
+    owner: str
+    owner_pct: float
+    above: str | None = None
+    source: str
+
+
 class MediaOutlet(BaseModel):
     id: str
     name: str
+    company: str
     owner: str
     owner_group: str
-    ultimate_owner: str | None = None
     type: MediaType
-    country: str = "PT"
-    notes: str | None = None
 
 
 class OwnershipConfig(BaseModel):
+    companies: list[MediaCompany]
     outlets: list[MediaOutlet]
 
 
 def load_ownership() -> OwnershipConfig:
     """Load all media ownership data from ownership.yaml."""
     config_path = Path(__file__).parent / "ownership.yaml"
-    with open(config_path) as f:
+    with open(config_path, encoding="utf-8") as f:
         data = yaml.safe_load(f)
+    companies = {c["id"]: c for c in data["companies"]}
+    for outlet in data["outlets"]:
+        company = companies[outlet["company"]]
+        outlet.update(owner=company["owner"], owner_group=company["group"])
     return OwnershipConfig.model_validate(data)
 
 

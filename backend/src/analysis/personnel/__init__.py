@@ -279,11 +279,8 @@ class PersonnelNetworkBuilder:
                 outlet_id = _slugify(outlet.id)
 
                 # ── Ensure the outlet node always exists ────────────────────
-                # This must be outside any conditional block because edges below
-                # (owner_group, ultimate_owner) always reference outlet_id as a
-                # target.  Without this guard, outlets with null ultimate_owner
-                # (e.g. state-owned rtp_noticias) would generate dangling edge
-                # references → D3 force graph crash ("node not found").
+                # The group edge below targets outlet_id; a missing node would crash
+                # the D3 force graph ("node not found").
                 if outlet_id not in nodes:
                     nodes[outlet_id] = PersonnelNode(
                         id=outlet_id,
@@ -307,25 +304,6 @@ class PersonnelNetworkBuilder:
                         source=group_id,
                         target=outlet_id,
                         label="detém",
-                        value=1,
-                    ))
-
-                # ── Ultimate owner node + edge ──────────────────────────────
-                # Only for outlets with a known ultimate owner
-                if outlet.ultimate_owner and outlet.ultimate_owner not in ("null", "", None):
-                    owner_id = _slugify(outlet.ultimate_owner)
-                    if owner_id not in nodes:
-                        nodes[owner_id] = PersonnelNode(
-                            id=owner_id,
-                            label=outlet.ultimate_owner,
-                            type="person",
-                            group="media",
-                        )
-
-                    edges.append(PersonnelEdge(
-                        source=owner_id,
-                        target=outlet_id,
-                        label="proprietário",
                         value=1,
                     ))
         except Exception as exc:

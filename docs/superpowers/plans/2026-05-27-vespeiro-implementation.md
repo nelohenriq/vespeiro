@@ -2069,10 +2069,10 @@ outlets:
     name: "SIC / SIC Notícias"
     owner: "Impresa"
     owner_group: "Grupo Impresa"
-    ultimate_owner: "Paulo Junqueiro / BPI"
+    ultimate_owner: null  # removed 2026-12-02: the original value was wrong
     type: commercial_tv
     country: PT
-    notes: "Propriedade da Impresa (antigo grupo Pinto Balsemão). Controlo acionista atual: Paulo Junqueiro via BPI."
+    notes: "Propriedade da Impresa (antigo grupo Pinto Balsemão)."
 
   - id: tvi
     name: "TVI / CNN Portugal"
@@ -2105,7 +2105,7 @@ outlets:
     name: "Expresso"
     owner: "Impresa"
     owner_group: "Grupo Impresa"
-    ultimate_owner: "Paulo Junqueiro / BPI"
+    ultimate_owner: null  # removed 2026-12-02: the original value was wrong
     type: newspaper
     country: PT
     notes: "Propriedade do mesmo grupo da SIC (Impresa)."
