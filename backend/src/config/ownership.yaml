@@ -3,6 +3,7 @@
 # Ownership: ERC Portal da Transparência, as declared by the companies, consulted 2026-12-02.
 # NIF: from Portal BASE contract records (via dadosgov.pt), same date. The ERC portal does not
 # publish NIFs. null = no contract record found.
+# Intervoz (ad sales) and Genius y Meios (events) have no ERC record: their group comes from company websites.
 #
 # Groups are as of that date. JN, TSF and others changed group in recent years, so do not
 # apply today's group to older contracts without checking.
@@ -121,7 +122,7 @@ companies:
   - id: renascenca_lda
     name: "Rádio Renascença, Lda."
     nif: "500725373"
-    group: "Rádio Renascença"
+    group: "Grupo Renascença Multimédia"
     owner: "Patriarcado de Lisboa"
     owner_pct: 60
     above: "Conferência Episcopal Portuguesa holds the other 40%"
@@ -161,6 +162,41 @@ companies:
     owner_pct: 22.7
     above: "dispersed; next company holder is CIN 9.2%"
     source: "https://portaltransparencia.erc.pt/entidades-ocs/swipe-news-sa/?IdEntidade=3489718e-5bf8-e611-80d7-00505684056e&geral=true"
+
+  - id: intervoz
+    name: "Intervoz Publicidade, S.A."
+    nif: "500140871"
+    group: "Grupo Renascença Multimédia"
+    owner: "Grupo Renascença Multimédia"
+    owner_pct: null
+    source: "https://gruporenascencamultimedia.com/quem-somos/"
+
+  - id: genius_meios
+    name: "Genius e Meios - Entretenimento e Formação, Unipessoal, Lda."
+    nif: "508664322"
+    group: "Grupo Renascença Multimédia"
+    owner: "Grupo Renascença Multimédia"
+    owner_pct: null
+    above: "event and entertainment company, trades as Genius y Meios"
+    source: "https://genius.com.pt/"
+
+  - id: bauer_audio
+    name: "BMHAUDIO Portugal Holdings, Unipessoal Lda. & Comandita"
+    nif: "502851473"
+    group: "Bauer Media"
+    owner: "HBVB - Audio Portugal Holdings, SA"
+    owner_pct: 99.99
+    above: "Bauer Media Audio Holding GmbH 100%. Formerly Rádio Comercial, S.A.; sold by Media Capital in 2022"
+    source: "https://portaltransparencia.erc.pt/entidades-ocs/bmhaudio-portugal-holdings-unipessoal-lda-comandita/?IdEntidade=1474ff22-730c-e611-80c8-00505684056e&geral=true"
+
+  - id: sirs
+    name: "SIRS - Sociedade Independente de Radiodifusão Sonora, S.A."
+    nif: "502114916"
+    group: "SIRS (Rádio Nova)"
+    owner: "Público - Comunicação Social, SA"
+    owner_pct: 50
+    above: "the other 50% is held by individual shareholders"
+    source: "https://portaltransparencia.erc.pt/entidades-ocs/sirs-sociedade-independente-de-radiodifus%C3%A3o-sonora-sa/?IdEntidade=2850548a-d200-e611-80c6-00505684056e&geral=true"
 
 outlets:
   - {id: rtp_noticias, name: "RTP — Rádio e Televisão de Portugal", type: public_broadcaster, company: rtp}

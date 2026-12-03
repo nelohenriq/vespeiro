@@ -20,7 +20,7 @@ class MediaCompany(BaseModel):
     nif: str | None
     group: str
     owner: str
-    owner_pct: float
+    owner_pct: float | None  # None when no source gives a figure
     above: str | None = None
     source: str
 
