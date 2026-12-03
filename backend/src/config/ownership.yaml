@@ -259,6 +259,15 @@ companies:
     owner_pct: 100
     source: "https://portaltransparencia.erc.pt/entidades-ocs/r%C3%A1dio-festival-do-norte-sa/?IdEntidade=e36446a8-4e3c-e611-80cc-00505684056e&geral=true"
 
+  - id: vicra
+    name: "Sociedade Vicra Desportiva, SA"
+    nif: "500269335"
+    group: "Ringier Sports Media Group"
+    owner: "Ringier Sports Media Group AG"
+    owner_pct: 95.82
+    above: "the rest is the company's own shares; publisher of A Bola"
+    source: "https://portaltransparencia.erc.pt/entidades-ocs/sociedade-vicra-desportiva-sa/?IdEntidade=b0c67e9b-c900-e611-80c6-00505684056e&geral=true"
+
 outlets:
   - {id: rtp_noticias, name: "RTP — Rádio e Televisão de Portugal", type: public_broadcaster, company: rtp}
   - {id: sic_noticias, name: "SIC / SIC Notícias", type: commercial_tv, company: sic}
