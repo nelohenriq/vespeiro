@@ -15,7 +15,7 @@ def test_companies_are_sourced_and_nifs_valid():
     assert all(_nif_check_digit_ok(n) for n in nifs)
     # Media owners link to the ERC. Ad-sales and event companies have no ERC record.
     not_erc = {c.id for c in companies if not c.source.startswith("https://portaltransparencia.erc.pt/")}
-    assert not_erc == {"intervoz", "genius_meios"}
+    assert not_erc == {"intervoz", "genius_meios", "mc_entertainment", "plural_entertainment", "emav", "pcj", "gmts"}
     # Madeira's Diário de Notícias is a different company from the Lisbon one.
     assert "511000235" not in nifs
 

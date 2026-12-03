@@ -3,7 +3,8 @@
 # Ownership: ERC Portal da Transparência, as declared by the companies, consulted 2026-12-02.
 # NIF: from Portal BASE contract records (via dadosgov.pt), same date. The ERC portal does not
 # publish NIFs. null = no contract record found.
-# Intervoz (ad sales) and Genius y Meios (events) have no ERC record: their group comes from company websites.
+# Ad-sales, event and production companies have no ERC record: their group comes from company sites and annual reports.
+# Left out on purpose: maps (InfoPortugal), printing and newspaper distribution (VASP, Notícias Direct).
 #
 # Groups are as of that date. JN, TSF and others changed group in recent years, so do not
 # apply today's group to older contracts without checking.
@@ -197,6 +198,66 @@ companies:
     owner_pct: 50
     above: "the other 50% is held by individual shareholders"
     source: "https://portaltransparencia.erc.pt/entidades-ocs/sirs-sociedade-independente-de-radiodifus%C3%A3o-sonora-sa/?IdEntidade=2850548a-d200-e611-80c6-00505684056e&geral=true"
+
+  - id: mc_entertainment
+    name: "Média Capital Entertainment - Produção de Eventos, Lda."
+    nif: "504453823"
+    group: "Grupo Media Capital"
+    owner: "Grupo Média Capital, SGPS, SA"
+    owner_pct: 100
+    above: "held through group companies"
+    source: "https://mediacapital.pt/wp-content/uploads/2026/04/Relatorio-e-Contas-GMC-2025_NAOESEF.pdf"
+
+  - id: plural_entertainment
+    name: "Plural Entertainment Portugal, S.A."
+    nif: "502302739"
+    group: "Grupo Media Capital"
+    owner: "Grupo Média Capital, SGPS, SA"
+    owner_pct: 100
+    above: "TV production; held through group companies"
+    source: "https://mediacapital.pt/wp-content/uploads/2026/04/Relatorio-e-Contas-GMC-2025_NAOESEF.pdf"
+
+  - id: emav
+    name: "EMAV - Empresa de Meios Audiovisuais, Lda."
+    nif: "505197057"
+    group: "Grupo Media Capital"
+    owner: "Grupo Média Capital, SGPS, SA"
+    owner_pct: null
+    above: "technical TV services; the report describes it as a group company"
+    source: "https://mediacapital.pt/wp-content/uploads/2026/04/Relatorio-e-Contas-GMC-2025_NAOESEF.pdf"
+
+  - id: pcj
+    name: "PCJ - Público, Comunicação e Jornalismo, S.A."
+    nif: "509677843"
+    group: "Grupo Sonae"
+    owner: "SONAECOM, SGPS, SA"
+    owner_pct: 100
+    source: "https://cdn.financialreports.eu/financialreports/media/filings/1921/2026/IR/1921_ir_2026-03-26_e7391f57-200f-4a00-b6fe-dca09d36befa.pdf?response-content-disposition=attachment%3B%20filename%3D%22sonaecom-sgps_interim-quarterly-report_fy2025_2026-03-26_33075631.pdf%22"
+
+  - id: gmts
+    name: "GMTS - Global Media Technology Solutions"
+    nif: "505524287"
+    group: "Grupo Impresa"
+    owner: "Grupo Impresa"
+    owner_pct: null
+    above: "technical and event services; listed as a group brand"
+    source: "https://www.impresa.pt/pt/apresentacao-do-grupo/as-nossas-marcas/2019-03-04-gmts-9582a617"
+
+  - id: acormedia
+    name: "Açormédia - Comunicação Multimédia e Edição de Publicações, SA"
+    nif: "512042640"
+    group: "Global Media Group"
+    owner: "Global Notícias - Media Group, SA"
+    owner_pct: 70
+    source: "https://portaltransparencia.erc.pt/entidades-ocs/a%C3%A7orm%C3%A9dia-comunica%C3%A7%C3%A3o-multim%C3%A9dia-e-edi%C3%A7%C3%A3o-de-publica%C3%A7%C3%B5es-sa/?IdEntidade=60aa6cb7-320d-e611-80c8-00505684056e&geral=true"
+
+  - id: radio_festival
+    name: "Rádio Festival do Norte, SA"
+    nif: "502162465"
+    group: "Medialivre"
+    owner: "Medialivre, S.A."
+    owner_pct: 100
+    source: "https://portaltransparencia.erc.pt/entidades-ocs/r%C3%A1dio-festival-do-norte-sa/?IdEntidade=e36446a8-4e3c-e611-80cc-00505684056e&geral=true"
 
 outlets:
   - {id: rtp_noticias, name: "RTP — Rádio e Televisão de Portugal", type: public_broadcaster, company: rtp}
